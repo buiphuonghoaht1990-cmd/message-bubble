@@ -3,156 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Message Bubble ✨</title>
+  <title>Message Bubble Studio ✨</title>
   <style>
-    :root{--bg:linear-gradient(135deg,#0f172a,#1e1b4b,#311042);--card:rgba(15,23,42,.82);--my-bub:linear-gradient(135deg,#fe2c55,#ff4d79);--other-bub:#1e293b;--other-txt:#f8fafc;--accent:#38bdf8}
-    body.theme-anime{--bg:linear-gradient(135deg,#fdf2f8,#fae8ff,#e0e7ff);--card:rgba(255,255,255,.88);--my-bub:linear-gradient(135deg,#ec4899,#8b5cf6);--other-bub:#f1f5f9;--other-txt:#0f172a;--accent:#ec4899}
-    body.theme-xmas{--bg:linear-gradient(135deg,#7f1d1d,#991b1b,#064e3b);--card:rgba(20,30,25,.85);--my-bub:linear-gradient(135deg,#dc2626,#ef4444);--other-bub:#ecfdf5;--other-txt:#064e3b;--accent:#fbbf24}
+    :root{--bg:linear-gradient(135deg,#0f172a,#1e1b4b,#311042);--card:rgba(15,23,42,.88);--my-bub:linear-gradient(135deg,#fe2c55,#ff4d79);--ai-bub:#1e293b;--ai-txt:#f8fafc;--accent:#38bdf8}
+    body.theme-anime{--bg:linear-gradient(135deg,#fdf2f8,#fae8ff,#e0e7ff);--card:rgba(255,255,255,.92);--my-bub:linear-gradient(135deg,#ec4899,#8b5cf6);--ai-bub:#f1f5f9;--ai-txt:#0f172a;--accent:#ec4899}
+    body.theme-xmas{--bg:linear-gradient(135deg,#7f1d1d,#991b1b,#064e3b);--card:rgba(20,30,25,.88);--my-bub:linear-gradient(135deg,#dc2626,#ef4444);--ai-bub:#ecfdf5;--ai-txt:#064e3b;--accent:#fbbf24}
     *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-    body{background:var(--bg);color:#fff;height:100vh;display:flex;justify-content:center;align-items:center;overflow:hidden;transition:background .4s}
+    body{background:var(--bg);color:#fff;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:12px}
     body.theme-anime{color:#0f172a}
-    .app{width:100%;max-width:520px;height:96vh;background:var(--card);backdrop-filter:blur(14px);border-radius:26px;border:1px solid rgba(255,255,255,.18);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative;z-index:2}
+    .studio{width:100%;max-width:540px;background:var(--card);border-radius:26px;border:1px solid rgba(255,255,255,.2);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.35)}
     .hdr{padding:14px 18px;border-bottom:1px solid rgba(148,163,184,.2);display:flex;justify-content:space-between;align-items:center}
-    .theme-btns{display:flex;gap:6px}
-    .t-btn{padding:5px 10px;border-radius:99px;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.12);color:inherit;font-size:12px;font-weight:700;cursor:pointer}
+    .t-btns{display:flex;gap:6px}
+    .t-btn{padding:6px 11px;border-radius:99px;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.12);color:inherit;font-size:12px;font-weight:700;cursor:pointer}
     .t-btn.active{background:var(--accent);color:#0f172a;border-color:transparent}
-    .sub-bar{padding:8px 16px;background:rgba(0,0,0,.15);display:flex;gap:8px;align-items:center;font-size:12px}
-    .sub-bar input{background:rgba(255,255,255,.15);border:1px solid rgba(148,163,184,.3);color:inherit;padding:5px 9px;border-radius:8px;font-size:12px;width:110px;outline:none}
-    .ava-pick{display:flex;gap:5px;margin-left:auto}
-    .ava-opt{width:28px;height:28px;border-radius:50%;cursor:pointer;border:2px solid transparent;overflow:hidden;background:#fff}
+    .ava-bar{padding:10px 16px;background:rgba(0,0,0,.15);display:flex;justify-content:space-between;align-items:center;font-size:12px;gap:8px;flex-wrap:wrap}
+    .ava-grp{display:flex;align-items:center;gap:6px}
+    .ava-opt{width:30px;height:30px;border-radius:50%;cursor:pointer;border:2px solid transparent;overflow:hidden;background:#fff}
     .ava-opt.active{border-color:#fbbf24;transform:scale(1.12)}
-    #feed{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
-    .row{display:flex;align-items:flex-end;gap:9px;max-width:86%}
+    .ava-opt img{width:100%;height:100%;object-fit:cover}
+    #preview{height:310px;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+    .row{display:flex;align-items:flex-end;gap:9px;max-width:85%}
     .row.me{align-self:flex-end;flex-direction:row-reverse}
-    .row.other{align-self:flex-start}
-    .ava{width:38px;height:38px;border-radius:50%;flex-shrink:0;border:2px solid #fff;box-shadow:0 3px 10px rgba(0,0,0,.25);overflow:hidden;background:#fff}
-    .bub-wrap{display:flex;flex-direction:column;gap:3px}
-    .row.me .bub-wrap{align-items:flex-end}
-    .meta{font-size:11px;opacity:.75;padding:0 6px}
-    .bubble{padding:10px 15px;border-radius:20px;font-size:14.5px;line-height:1.45;word-wrap:break-word;box-shadow:0 4px 12px rgba(0,0,0,.12)}
+    .row.ai{align-self:flex-start}
+    .ava{width:38px;height:38px;border-radius:50%;flex-shrink:0;border:2px solid #fff;overflow:hidden;background:#fff}
+    .ava img{width:100%;height:100%;object-fit:cover}
+    .bubble{padding:10px 15px;border-radius:20px;font-size:14.5px;line-height:1.45}
     .row.me .bubble{background:var(--my-bub);color:#fff;border-bottom-right-radius:5px}
-    .row.other .bubble{background:var(--other-bub);color:var(--other-txt);border-bottom-left-radius:5px}
-    .bubble img{max-width:210px;border-radius:12px;display:block;margin-top:5px}
-    .bar{padding:10px 14px;border-top:1px solid rgba(148,163,184,.2);display:flex;gap:8px;align-items:center}
-    .bar input{flex:1;padding:10px 15px;border-radius:99px;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.15);color:inherit;font-size:14px;outline:none}
-    .send-btn{background:var(--my-bub);color:#fff;border:none;border-radius:99px;padding:10px 18px;font-weight:700;cursor:pointer}
-    .snow{position:fixed;top:-20px;color:#fff;user-select:none;pointer-events:none;z-index:1;animation:fall linear infinite}
-    @keyframes fall{to{transform:translateY(105vh) rotate(360deg)}}
+    .row.ai .bubble{background:var(--ai-bub);color:var(--ai-txt);border-bottom-left-radius:5px}
+    .test-bar{padding:10px 14px;border-top:1px solid rgba(148,163,184,.2);display:flex;gap:8px}
+    .test-bar input{flex:1;padding:9px 14px;border-radius:99px;border:1px solid rgba(148,163,184,.35);background:rgba(255,255,255,.15);color:inherit;font-size:13.5px;outline:none}
+    .test-bar button{background:rgba(255,255,255,.22);color:inherit;border:none;border-radius:99px;padding:0 14px;font-weight:700;cursor:pointer}
+    .dl-box{padding:12px 16px;background:rgba(2,132,199,.18);border-top:1px solid rgba(148,163,184,.2)}
+    .dl-btn{width:100%;padding:12px;border-radius:14px;border:none;background:linear-gradient(90deg,#0284c7,#4f46e5);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer}
   </style>
 </head>
 <body class="theme-game">
-  <div class="app">
+  <div class="studio">
     <div class="hdr">
-      <div><b style="font-size:17px">💬 Message Bubble</b><div style="font-size:11px;opacity:.8">Gõ <b>@Nova</b> để gọi AI trong phòng</div></div>
-      <div class="theme-btns">
+      <div><b style="font-size:16px">🎨 Message Bubble Studio</b><div style="font-size:11px;opacity:.8">Thiết kế bong bóng & xuất sang Nova AI</div></div>
+      <div class="t-btns">
         <button class="t-btn active" onclick="setTheme('game',this)">🎮 Game</button>
         <button class="t-btn" onclick="setTheme('anime',this)">🌸 Anime</button>
         <button class="t-btn" onclick="setTheme('xmas',this)">🎄 Noel</button>
       </div>
     </div>
-    <div class="sub-bar">
-      <span>Tên:</span><input id="u-name" value="Gamer Pro" />
-      <span>Phòng:</span><input id="u-room" value="NOVA" style="width:75px;text-transform:uppercase" onchange="loadMsgs()" />
-      <div class="ava-pick" id="ava-pick"></div>
+    <div class="ava-bar">
+      <div class="ava-grp"><span>Bạn:</span><div id="user-avas" style="display:flex;gap:4px"></div><button type="button" onclick="uploadCustomAva('user')" style="padding:3px 7px;border-radius:6px;border:none;background:#fbbf24;color:#0f172a;font-weight:700;cursor:pointer">+ Ảnh</button></div>
+      <div class="ava-grp"><span>Nova AI:</span><div id="ai-avas" style="display:flex;gap:4px"></div><button type="button" onclick="uploadCustomAva('ai')" style="padding:3px 7px;border-radius:6px;border:none;background:#38bdf8;color:#0f172a;font-weight:700;cursor:pointer">+ Ảnh</button></div>
     </div>
-    <div id="feed"></div>
-    <form class="bar" id="chat-form">
-      <input type="file" id="img-inp" accept="image/*" style="display:none" onchange="sendImg(this)" />
-      <button type="button" onclick="document.getElementById('img-inp').click()" style="width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.18);color:inherit;font-size:17px;cursor:pointer">🖼️</button>
-      <input id="msg-inp" placeholder="Nhắn tin (hoặc @Nova hỏi AI)..." autocomplete="off" />
-      <button type="submit" class="send-btn">Gửi</button>
+    <div id="preview"></div>
+    <form class="test-bar" id="try-form">
+      <input id="try-inp" placeholder="Nhắn thử để xem bong bóng chạy thật..." autocomplete="off" />
+      <button type="submit">Thử</button>
     </form>
+    <div class="dl-box">
+      <button type="button" class="dl-btn" onclick="exportNovaHtml()">⬇️ Tải Giao Diện Nova AI Có Bong Bóng Này (index.html)</button>
+    </div>
   </div>
-
   <script>
-    const AVATARS = {
-      game: '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#1e1b4b"/><circle cx="50" cy="45" r="24" fill="#38bdf8"/><rect x="34" y="39" width="32" height="10" rx="5" fill="#0f172a"/><circle cx="42" cy="44" r="3" fill="#22d3ee"/><circle cx="58" cy="44" r="3" fill="#22d3ee"/><path d="M25 88 Q50 65 75 88" fill="#6366f1"/></svg>',
-      anime: '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#fce7f3"/><circle cx="50" cy="52" r="25" fill="#fed7aa"/><path d="M24 48 Q50 15 76 48 Q78 25 50 20 Q22 25 24 48" fill="#ec4899"/><circle cx="41" cy="52" r="4" fill="#1e293b"/><circle cx="59" cy="52" r="4" fill="#1e293b"/><path d="M45 63 Q50 68 55 63" stroke="#db2777" stroke-width="3" fill="none"/></svg>',
-      xmas: '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#064e3b"/><circle cx="50" cy="56" r="22" fill="#fde68a"/><polygon points="28,42 50,12 72,42" fill="#dc2626"/><circle cx="50" cy="12" r="6" fill="#fff"/><rect x="26" y="40" width="48" height="7" rx="3" fill="#fff"/><circle cx="43" cy="54" r="3" fill="#0f172a"/><circle cx="57" cy="54" r="3" fill="#0f172a"/></svg>',
-      nova: '<svg viewBox="0 0 100 100"><rect width="100" height="100" fill="#0284c7"/><path d="M50 16 L60 40 L84 50 L60 60 L50 84 L40 60 L16 50 L40 40 Z" fill="#fff"/></svg>'
+    function svgUrl(s) { return 'data:image/svg+xml;utf8,' + encodeURIComponent(s); }
+    const PRESETS = {
+      game: svgUrl('<svg xmlns="http://w3.org" viewBox="0 0 100 100"><rect width="100" height="100" fill="#1e1b4b"/><circle cx="50" cy="46" r="24" fill="#38bdf8"/><rect x="33" y="40" width="34" height="10" rx="5" fill="#0f172a"/><circle cx="42" cy="45" r="3" fill="#22d3ee"/><circle cx="58" cy="45" r="3" fill="#22d3ee"/><path d="M24 90 Q50 66 76 90" fill="#6366f1"/></svg>'),
+      anime: svgUrl('<svg xmlns="http://w3.org" viewBox="0 0 100 100"><rect width="100" height="100" fill="#fce7f3"/><circle cx="50" cy="52" r="25" fill="#fed7aa"/><path d="M24 48 Q50 15 76 48 Q78 25 50 20 Q22 25 24 48" fill="#ec4899"/><circle cx="41" cy="52" r="4" fill="#1e293b"/><circle cx="59" cy="52" r="4" fill="#1e293b"/><path d="M45 63 Q50 68 55 63" stroke="#db2777" stroke-width="3" fill="none"/></svg>'),
+      xmas: svgUrl('<svg xmlns="http://w3.org" viewBox="0 0 100 100"><rect width="100" height="100" fill="#064e3b"/><circle cx="50" cy="56" r="22" fill="#fde68a"/><polygon points="28,42 50,12 72,42" fill="#dc2626"/><circle cx="50" cy="12" r="6" fill="#fff"/><rect x="26" y="40" width="48" height="7" rx="3" fill="#fff"/></svg>'),
+      nova: svgUrl('<svg xmlns="http://w3.org" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0284c7"/><path d="M50 16 L60 40 L84 50 L60 60 L50 84 L40 60 L16 50 L40 40 Z" fill="#fff"/></svg>')
     };
-
-    let curAva = 'game', lastCount = 0;
-    const pickBox = document.getElementById('ava-pick');
-    ['game', 'anime', 'xmas'].forEach(k => {
-      const d = document.createElement('div');
-      d.className = 'ava-opt' + (k === curAva ? ' active' : '');
-      d.innerHTML = AVATARS[k];
-      d.onclick = () => {
-        curAva = k;
-        document.querySelectorAll('.ava-opt').forEach(x => x.classList.remove('active'));
-        d.classList.add('active');
-      };
-      pickBox.appendChild(d);
-    });
-
-    function setTheme(t, btn) {
-      document.body.className = 'theme-' + t;
-      document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.snow').forEach(s => s.remove());
-      if (t === 'xmas') {
-        for (let i = 0; i < 22; i++) {
-          const s = document.createElement('div');
-          s.className = 'snow'; s.textContent = '❄️';
-          s.style.left = Math.random() * 100 + 'vw';
-          s.style.fontSize = (12 + Math.random() * 14) + 'px';
-          s.style.animationDuration = (4 + Math.random() * 5) + 's';
-          s.style.animationDelay = Math.random() * 4 + 's';
-          document.body.appendChild(s);
-        }
-      }
+    let curTheme = 'game', userAva = PRESETS.game, aiAva = PRESETS.nova;
+    let demoMsgs = [
+      { who: 'ai', text: '✨ Chào bạn! Đây là mẫu bong bóng tin nhắn của Nova AI khi chọn chủ đề này!' },
+      { who: 'me', text: 'Nhìn đẹp giống bong bóng TikTok quá! Tải về gắn cho Nova AI thôi 🚀' }
+    ];
+    function renderAvas() {
+      const uBox = document.getElementById('user-avas'), aBox = document.getElementById('ai-avas');
+      uBox.innerHTML = ''; aBox.innerHTML = '';
+      ['game', 'anime', 'xmas'].forEach(k => {
+        const d1 = document.createElement('div'); d1.className = 'ava-opt' + (userAva === PRESETS[k] ? ' active' : '');
+        d1.innerHTML = '<img src="' + PRESETS[k] + '" />'; d1.onclick = () => { userAva = PRESETS[k]; renderAvas(); renderPreview(); }; uBox.appendChild(d1);
+      });
+      ['nova', 'anime', 'xmas'].forEach(k => {
+        const d2 = document.createElement('div'); d2.className = 'ava-opt' + (aiAva === PRESETS[k] ? ' active' : '');
+        d2.innerHTML = '<img src="' + PRESETS[k] + '" />'; d2.onclick = () => { aiAva = PRESETS[k]; renderAvas(); renderPreview(); }; aBox.appendChild(d2);
+      });
     }
-
-    function renderMessages(msgs) {
-      const myName = document.getElementById('u-name').value.trim();
-      const feed = document.getElementById('feed');
-      feed.innerHTML = msgs.map(m => {
-        const isMe = (!m.isAi && m.sender === myName);
-        const avaSvg = AVATARS[m.avatar] || AVATARS.game;
-        return '<div class="row ' + (isMe ? 'me' : 'other') + '">'
-          + '<div class="ava">' + avaSvg + '</div>'
-          + '<div class="bub-wrap"><div class="meta">' + m.sender + ' • ' + m.time + '</div>'
-          + '<div class="bubble">' + (m.text ? m.text.replace(/</g,'&lt;').replace(/\n/g,'<br>') : '') + (m.img ? '<img src="' + m.img + '" />' : '') + '</div></div></div>';
-      }).join('');
-      if (msgs.length !== lastCount) { feed.scrollTop = feed.scrollHeight; lastCount = msgs.length; }
+    function uploadCustomAva(target) {
+      const f = document.createElement('input'); f.type = 'file'; f.accept = 'image/*';
+      f.onchange = () => {
+        if (!f.files || !f.files[0]) return;
+        const r = new FileReader();
+        r.onload = () => { const im = new Image(); im.onload = () => { const cv = document.createElement('canvas'); cv.width = 128; cv.height = 128; cv.getContext('2d').drawImage(im, 0, 0, 128, 128); const u = cv.toDataURL('image/jpeg', 0.85); if (target === 'user') userAva = u; else aiAva = u; renderAvas(); renderPreview(); }; im.src = r.result; };
+        r.readAsDataURL(f.files[0]);
+      }; f.click();
     }
-
-    async function loadMsgs() {
-      const room = document.getElementById('u-room').value;
-      const r = await fetch('/api/messages', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ room }) });
-      const d = await r.json();
-      if (d.ok) renderMessages(d.messages);
+    function setTheme(t, btn) { curTheme = t; document.body.className = 'theme-' + t; document.querySelectorAll('.t-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); }
+    function renderPreview() {
+      const box = document.getElementById('preview');
+      box.innerHTML = demoMsgs.map(m => '<div class="row ' + m.who + '"><div class="ava"><img src="' + (m.who==='me'?userAva:aiAva) + '" /></div><div class="bubble">' + m.text.replace(/</g,'&lt;') + '</div></div>').join('');
+      box.scrollTop = box.scrollHeight;
     }
-
-    document.getElementById('chat-form').onsubmit = async (e) => {
-      e.preventDefault();
-      const inp = document.getElementById('msg-inp'), text = inp.value.trim();
-      if (!text) return;
-      inp.value = '';
-      const r = await fetch('/api/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-        room: document.getElementById('u-room').value, sender: document.getElementById('u-name').value, avatar: curAva, text
-      })});
-      const d = await r.json();
-      if (d.ok) renderMessages(d.messages);
-    };
-
-    function sendImg(el) {
-      if (!el.files || !el.files[0]) return;
-      const reader = new FileReader();
-      reader.onload = async () => {
-        const r = await fetch('/api/send', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
-          room: document.getElementById('u-room').value, sender: document.getElementById('u-name').value, avatar: curAva, text: '', img: reader.result
-        })});
-        const d = await r.json();
-        if (d.ok) renderMessages(d.messages);
-      };
-      reader.readAsDataURL(el.files[0]);
-      el.value = '';
+    document.getElementById('try-form').onsubmit = (e) => { e.preventDefault(); const inp = document.getElementById('try-inp'), v = inp.value.trim(); if (!v) return; inp.value = ''; demoMsgs.push({ who: 'me', text: v }); demoMsgs.push({ who: 'ai', text: '🎨 Mẫu bong bóng [' + curTheme.toUpperCase() + ']: "' + v + '"' }); renderPreview(); };
+    async function exportNovaHtml() {
+      const r = await fetch('/api/export-nova', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ theme: curTheme, userAva, aiAva }) });
+      const htmlText = await r.text();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([htmlText], { type: 'text/html;charset=utf-8' })); a.download = 'index.html'; a.click();
     }
-
-    loadMsgs();
-    setInterval(loadMsgs, 2500);
+    renderAvas(); renderPreview();
   </script>
 </body>
 </html>
